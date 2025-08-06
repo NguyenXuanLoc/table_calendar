@@ -1,6 +1,7 @@
 // Copyright 2019 Aleksander Woźniak
 // SPDX-License-Identifier: Apache-2.0
 
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class CalendarPage extends StatelessWidget {
@@ -46,6 +47,7 @@ class CalendarPage extends StatelessWidget {
               border: tableBorder,
               children: [
                 if (dowVisible) _buildDaysOfWeek(context),
+                lineWidget(context),
                 ..._buildCalendarDays(context),
               ],
             ),
@@ -54,6 +56,15 @@ class CalendarPage extends StatelessWidget {
       ),
     );
   }
+
+  TableRow lineWidget(BuildContext context) => TableRow(
+        children: List.generate(
+            7,
+          (index) => Container(
+            margin: EdgeInsets.only(top: 15),
+              width: MediaQuery.of(context).size.width,
+              height: 1,
+              color: Colors.black)));
 
   Widget _buildWeekNumbers(BuildContext context) {
     final rowAmount = visibleDays.length ~/ 7;
